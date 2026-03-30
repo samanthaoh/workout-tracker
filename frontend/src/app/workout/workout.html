@@ -1,0 +1,22 @@
+<div class="container">
+  <h1>💪 Workout Tracker</h1>
+
+  <div class="form">
+    <input [(ngModel)]="newWorkout.exercise" placeholder="Exercise (e.g. Bench Press)" />
+    <input [(ngModel)]="newWorkout.sets" type="number" placeholder="Sets" />
+    <input [(ngModel)]="newWorkout.reps" type="number" placeholder="Reps" />
+    <input [(ngModel)]="newWorkout.weight" type="number" placeholder="Weight (lbs)" />
+    <button (click)="addWorkout()">Add Workout</button>
+  </div>
+
+  <div class="workout-list">
+    <div class="workout-card" *ngFor="let workout of workouts">
+      <div class="workout-info">
+        <h3>{{ workout.exercise }}</h3>
+        <p>{{ workout.sets }} sets × {{ workout.reps }} reps @ {{ workout.weight }} lbs</p>
+        <small>{{ workout.date | date:'medium' }}</small>
+      </div>
+      <button class="delete" (click)="deleteWorkout(workout.id!)">✕</button>
+    </div>
+  </div>
+</div>
